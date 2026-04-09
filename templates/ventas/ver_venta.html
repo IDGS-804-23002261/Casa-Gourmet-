@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Detalle de Venta{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Detalle de Venta #{{ venta.id_venta }}</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Información</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Fecha:</strong> {{ venta.fecha.strftime('%d/%m/%Y %H:%M') }}</p>
+            <p><strong>Usuario:</strong> {{ venta.usuario.username if venta.usuario else 'N/A' }}</p>
+            <p><strong>Método de pago:</strong> {{ venta.metodo_pago }}</p>
+            <p><strong>Total:</strong> ${{ "%.2f"|format(venta.total) }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Productos</h5>
+        </div>
+        <div class="card-body">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for detalle in venta.detalles %}
+                    <tr>
+                        <td>{{ detalle.producto.nombre }}</td>
+                        <td>{{ detalle.cantidad }}</td>
+                        <td>${{ "%.2f"|format(detalle.producto.precio) }}</td>
+                        <td>${{ "%.2f"|format(detalle.subtotal) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="/ventas" class="btn-secondary">Volver</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/ventas.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Nueva Venta{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Registrar Venta</h1>
+
+    <form method="POST" id="ventaForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Productos</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="data-table" id="productosTable">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="productosBody">
+                            <tr class="producto-fila">
+                                <td>
+                                    <select name="producto_id[]" class="form-select producto-select" required>
+                                        <option value="">Seleccione...</option>
+                                        {% for producto in productos %}
+                                        <option value="{{ producto.id_producto }}" data-precio="{{ producto.precio }}">
+                                            {{ producto.nombre }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </td>
+                                <td class="precio-cell">$0.00</td>
+                                <td>
+                                    <input type="number" name="cantidad[]" class="form-control cantidad-input" step="1"
+                                        min="1" value="1" style="width: 100px;">
+                                </td>
+                                <td class="subtotal-cell">$0.00</td>
+                                <td>
+                                    <button type="button" class="btn-delete eliminar-fila">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4">
+                                    <button type="button" class="btn-secondary" id="agregarProducto">
+                                        <i class="bi bi-plus-lg"></i> Agregar producto
+                                    </button>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Pago</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Método de pago</label>
+                        <select name="metodo_pago" class="form-select" required>
+                            <option value="">Seleccione</option>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Tarjeta">Tarjeta</option>
+                            <option value="Transferencia">Transferencia</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Total</label>
+                        <h3 id="totalGeneral">$0.00</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn-primary">Registrar venta</button>
+            <button type="button" class="btn-secondary" onclick="window.location.href='/ventas'">Cancelar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/ventas.js') }}"></script>
+{% endblock %}

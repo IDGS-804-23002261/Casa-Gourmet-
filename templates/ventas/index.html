@@ -1,39 +1,70 @@
 {% extends "base.html" %}
+{% block title %}Ventas{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1 class="display-5 mb-4">Dashboard de Ventas</h1>
-    
-    <div class="alert alert-success">
-        <h4>✅ ¡Login exitoso!</h4>
-        <p>Ya estás dentro del sistema. Aquí irán las gráficas de ventas diarias, productos más vendidos y presentaciones.</p>
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Ventas del día</h1>
+        <a href="/ventas/nueva" class="btn-primary">+ Nueva venta</a>
     </div>
 
-    <div class="row text-center">
+    <div class="row mb-4">
         <div class="col-md-4">
-            <div class="card bg-success text-white">
+            <div class="card">
                 <div class="card-body">
-                    <h5>Ventas del día</h5>
-                    <h2>$0.00</h2>
+                    <h5>Total ventas</h5>
+                    <h2>${{ "%.2f"|format(total_ventas_hoy) }}</h2>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card bg-primary text-white">
+            <div class="card">
                 <div class="card-body">
-                    <h5>Productos más vendidos</h5>
-                    <h2>0</h2>
+                    <h5>Transacciones</h5>
+                    <h2>{{ ventas_hoy|length }}</h2>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card bg-warning text-dark">
-                <div class="card-body">
-                    <h5>Producción pendiente</h5>
-                    <h2>0</h2>
-                </div>
-            </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Últimas ventas</h5>
+        </div>
+        <div class="card-body">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hora</th>
+                        <th>Total</th>
+                        <th>Método</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for venta in ventas_hoy %}
+                    <tr>
+                        <td>{{ venta.id_venta }}</td>
+                        <td>{{ venta.fecha.strftime('%H:%M') }}</td>
+                        <td>${{ "%.2f"|format(venta.total) }}</td>
+                        <td>{{ venta.metodo_pago }}</td>
+                        <td>
+                            <a href="/ventas/ver/{{ venta.id_venta }}" class="btn-view">Ver</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No hay ventas registradas hoy</td
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/ventas.js') }}"></script>
 {% endblock %}
